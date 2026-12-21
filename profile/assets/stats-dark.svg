@@ -10,10 +10,10 @@
   <rect width="1280" height="290" fill="#0A0D0F"/>
   <line x1="40" y1="186" x2="1240" y2="186" stroke="#20262D"/>
   <rect x="40" y="40" width="28" height="4" rx="2" fill="#FF0000"/>
-  <text class="sans" x="40" y="116" font-size="68" font-weight="800" letter-spacing="-1.5" fill="#F7F9FA">769+</text>
+  <text class="sans" x="40" y="116" font-size="68" font-weight="800" letter-spacing="-1.5" fill="#F7F9FA">963+</text>
   <text class="sans" x="40" y="152" font-size="24" fill="#7C8892">PRs merged</text>
   <rect x="340" y="40" width="28" height="4" rx="2" fill="#FF0000"/>
-  <text class="sans" x="340" y="116" font-size="68" font-weight="800" letter-spacing="-1.5" fill="#F7F9FA">77</text>
+  <text class="sans" x="340" y="116" font-size="68" font-weight="800" letter-spacing="-1.5" fill="#F7F9FA">75</text>
   <text class="sans" x="340" y="152" font-size="24" fill="#7C8892">packages</text>
   <rect x="640" y="40" width="28" height="4" rx="2" fill="#FF0000"/>
   <text class="sans" x="640" y="116" font-size="68" font-weight="800" letter-spacing="-1.5" fill="#F7F9FA">7</text>

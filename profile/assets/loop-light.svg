@@ -38,8 +38,8 @@
     <rect x="532" y="140" width="216" height="184" rx="12" fill="#F6F8FA" stroke="#D0D7DE"/>
     <text class="mono" x="552" y="178" font-size="16" letter-spacing="2" fill="#E00000">03</text>
     <text class="sans" x="552" y="224" font-size="32" font-weight="700" letter-spacing="-.5" fill="#0A0D0F">Validate</text>
-    <text class="sans" x="552" y="266" font-size="19" fill="#57606A">Gates, CI and</text>
-    <text class="sans" x="552" y="294" font-size="19" fill="#57606A">evals every task</text>
+    <text class="sans" x="552" y="266" font-size="19" fill="#57606A">Your checks run</text>
+    <text class="sans" x="552" y="294" font-size="19" fill="#57606A">on every task</text>
   </g>
   <g>
     <rect x="778" y="140" width="216" height="184" rx="12" fill="#F6F8FA" stroke="#D0D7DE"/>
