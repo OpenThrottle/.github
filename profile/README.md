@@ -5,19 +5,27 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg">
       <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg">
-      <img src="./assets/hero-dark.svg" alt="OpenThrottle: The AI-native platform for planning and shipping software." width="100%">
+      <img src="./assets/hero-dark.svg" alt="OpenThrottle Apex: Hand your agents a plan. Come back to commits." width="100%">
     </picture>
   </a>
 </p>
 
 <p align="center">
   <a href="https://openthrottle.ai"><img alt="Website" src="https://img.shields.io/badge/openthrottle.ai-FF0000?style=for-the-badge&logo=speedtest&logoColor=white"></a>
-  <a href="https://github.com/OpenThrottle/monorepo"><img alt="Monorepo" src="https://img.shields.io/badge/monorepo-0A0D0F?style=for-the-badge&logo=github&logoColor=white"></a>
-  <a href="https://github.com/OpenThrottle/monorepo/actions/workflows/continuous-integration.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/OpenThrottle/monorepo/continuous-integration.yml?branch=main&style=for-the-badge&label=CI"></a>
-  <a href="https://github.com/OpenThrottle/monorepo/blob/main/LICENSE.md"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-20262D?style=for-the-badge"></a>
+  <a href="https://github.com/OpenThrottle/apex/releases/latest"><img alt="Apex latest release" src="https://img.shields.io/github/v/release/OpenThrottle/apex?style=for-the-badge&label=Apex&include_prereleases"></a>
+  <a href="https://github.com/OpenThrottle/apex"><img alt="Apex repository" src="https://img.shields.io/badge/apex-0A0D0F?style=for-the-badge&logo=github&logoColor=white"></a>
+  <a href="https://github.com/OpenThrottle/apex/blob/main/LICENSE.md"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-20262D?style=for-the-badge"></a>
 </p>
 
-**OpenThrottle is the AI-native platform for planning and shipping software: plans, agent runs and commits in one system you own.** Chat tabs forget, Markdown plans drift, and issue trackers never see the agent run. OpenThrottle keeps intent, execution and outcome together. Write a plan, hand it to any agent CLI through a runner you can customize, and get back commits that point to the task that produced them. Everything runs locally on open-source software, and everything that happens becomes memory the next run can use.
+OpenThrottle is a Mac app that puts the agent CLIs you already pay for, like Claude Code and Codex, in a loop. Give it a plan and the loop works through its tasks one at a time in the plan's own worktree, checking and committing each before the next, so a run keeps going long after you've walked away.
+
+## ⚡ Install
+
+```bash
+brew install --cask openthrottle/tap/openthrottle
+```
+
+macOS 14 or later · Apple silicon. Early access. Download the app from [the latest release](https://github.com/OpenThrottle/apex/releases/latest).
 
 <p align="center">
   <picture>
@@ -27,7 +35,75 @@
   </picture>
 </p>
 
-## 🏁 What's under the hood
+## 🏁 What you get
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>Plans, not prompts</h3>
+      Break the work into tasks and press Run. Apex takes them in order, and you watch the plan fill in instead of babysitting a terminal.
+    </td>
+    <td width="33%" valign="top">
+      <h3>A worktree per run</h3>
+      Each run works in its own git worktree, and each task is checked and committed before the next.
+    </td>
+    <td width="33%" valign="top">
+      <h3>Your agents, your bill</h3>
+      Apex drives the agent CLIs you have already signed in to, so the work runs on your own plan or API key, with the models you choose.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>Scheduled runs</h3>
+      Daily, interval, one-off or cron, catching up if your Mac was asleep. A schedule an agent creates stays off until you approve it.
+    </td>
+    <td width="33%" valign="top">
+      <h3>Usage and cost</h3>
+      Sessions, tokens and estimated spend across every provider, day by day.
+    </td>
+    <td width="33%" valign="top">
+      <h3>Approvals before risky commands</h3>
+      Risky commands pause for you. Allow one once, allow it for the repository, or say no.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>Commits that remember why</h3>
+      Each commit names the plan and task that asked for it, so the reason outlives the chat.
+    </td>
+    <td width="33%" valign="top">
+      <h3>One app, one daemon, one file</h3>
+      A native Mac app, a single Rust daemon, and your plans, runs, search and history in one SQLite file.
+    </td>
+    <td width="33%" valign="top"></td>
+  </tr>
+</table>
+
+## 🤝 Bring your own agent
+
+Apex drives the agent CLIs you already have signed in: Claude Code, Codex, Cursor, OpenCode, Copilot, Antigravity.
+
+## 🔜 Coming soon
+
+- **iPhone companion.** Coming soon: pair the iPhone app with a QR code, then follow a run and approve the push from wherever you are.
+
+## 📦 Repositories
+
+| Repository | What it is |
+| --- | --- |
+| [`apex`](https://github.com/OpenThrottle/apex) | The native Mac app: the Rust daemon and the SwiftUI app. Apache-2.0. |
+| [`monorepo`](https://github.com/OpenThrottle/monorepo) | The TypeScript platform: server, developer app, MCP server and the website. |
+| [`homebrew-tap`](https://github.com/OpenThrottle/homebrew-tap) | The Homebrew tap that installs Apex. |
+
+<details>
+<summary><b>🧰 The TypeScript platform</b></summary>
+<br>
+
+The TypeScript platform is the self-hosted server, developer app and MCP server that Apex grew out of. It runs on Postgres and Redis.
+
+**OpenThrottle is the AI-native platform for planning and shipping software: plans, agent runs and commits in one system you own.** Chat tabs forget, Markdown plans drift, and issue trackers never see the agent run. OpenThrottle keeps intent, execution and outcome together. Write a plan, hand it to any agent CLI through a runner you can customize, and get back commits that point to the task that produced them. Everything runs locally on open-source software, and everything that happens becomes memory the next run can use.
+
+### What's under the hood
 
 <table>
   <tr>
@@ -96,42 +172,42 @@
       A dashboard for plans, queues, pull requests, schedules and usage, plus a timeline of the work.
     </td>
     <td width="33%" valign="top">
-      <h3>🏠 Runs entirely local</h3>
-      The whole stack, embeddings included, runs on your machine. Cloud providers are optional.
+      <h3>🔭 Skill-usage telemetry</h3>
+      See which agent skills get used, how they turn out and where coverage is thin.
     </td>
   </tr>
   <tr>
+    <td width="33%" valign="top">
+      <h3>🏠 Runs entirely local</h3>
+      The whole stack, embeddings included, runs on your machine. Cloud providers are optional.
+    </td>
     <td width="33%" valign="top">
       <h3>💻 Desktop app</h3>
       A native desktop shell around the developer app.
     </td>
     <td width="33%" valign="top"></td>
-    <td width="33%" valign="top"></td>
   </tr>
 </table>
+
+_Counts for the monorepo only, not Apex:_
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg">
-    <img src="./assets/stats-dark.svg" alt="769+ pull requests merged, 77 packages, 7 applications, 6 agent CLIs: Claude Code, Codex, Cursor, Grok, OpenCode and Antigravity." width="100%">
+    <img src="./assets/stats-dark.svg" alt="963+ pull requests merged, 75 packages, 7 applications, 6 agent CLIs: Claude Code, Codex, Cursor, Grok, OpenCode and Antigravity." width="100%">
   </picture>
 </p>
 
-## 🔧 In the garage
-
-History is not only a record. Evals are built from real runs, and a scheduled job proposes updates from what landed, so each iteration of the system improves the next.
+### 🔧 In the garage
 
 - **Content CMS.** Schema-driven editing of fragments and layouts, with nested previews and drag-to-reorder.
 - **Agent-agnostic loop job.** A background loop job that drives any agent CLI with the same validation and settling.
-- **Skill-usage telemetry.** See which agent skills get used, how they turn out and where coverage is thin.
 - **Cross-repo projects.** Ordered initiatives that span repositories, planned and tracked as one piece of work.
 - **Specialist roles and critics.** Specialist agent roles and parallel critics that review each task before it lands.
-- **Standalone install.** One download that bundles the whole stack with the desktop app.
-- **Signed desktop releases.** A signed, notarized desktop app that updates itself.
 - **Phone access.** Reach your own OpenThrottle from your phone, with agent runs gated behind a passkey.
 
-## 🚦 Project status
+### 🚦 Project status
 
 | Project | Status | What it is |
 | --- | --- | --- |
@@ -144,7 +220,7 @@ History is not only a record. Evals are built from real runs, and a scheduled jo
 | `openthrottle-cms` | 🚧 Experimental | Content management for OpenThrottle sites. |
 | `openthrottle-admin` | 🧭 Planned | Team management, roles and permissions. |
 
-## ⚡ Zero to sixty
+### ⚡ Zero to sixty
 
 ```bash
 git clone https://github.com/OpenThrottle/monorepo.git && cd monorepo
@@ -154,17 +230,13 @@ pnpm run start                  # API on :6021, developer app on :6020
 
 Then point your agent at `openthrottle-mcp` and ask it what's in progress. The [local quickstart](https://github.com/OpenThrottle/monorepo/blob/main/docs/openthrottle/local-quickstart.md) walks through it end to end.
 
-<details>
-<summary><b>🛠️ Built with</b></summary>
-<br>
-
-TypeScript end to end in an Nx + pnpm monorepo: **NestJS** and **Apollo GraphQL** on the server, **React Router** + **Vite** + **Tailwind** + **shadcn/ui** on the client, **Postgres** + **pgvector** for data and search, **Redis** + **BullMQ** for queues, and **Electron** for desktop.
+**🛠️ Built with** TypeScript end to end in an Nx + pnpm monorepo: **NestJS** and **Apollo GraphQL** on the server, **React Router** + **Vite** + **Tailwind** + **shadcn/ui** on the client, **Postgres** + **pgvector** for data and search, **Redis** + **BullMQ** for queues, and **Electron** for desktop.
 
 </details>
 
 ## 🤝 Open source
 
-OpenThrottle is **open core**. The core is licensed under the **Apache License, Version 2.0**, and commercial/enterprise modules are reserved under a separate EULA. The **OpenThrottle** name and logo are trademarks (Apache-2.0 §6 grants no trademark rights). You can build on the code freely; use of the marks is covered by our trademark policy.
+**Apex** is licensed under the **Apache License, Version 2.0**. The **TypeScript platform** is **open core**: its core is Apache-2.0, and commercial/enterprise modules are reserved under a separate EULA. The **OpenThrottle** name and logo are trademarks (Apache-2.0 §6 grants no trademark rights). You can build on the code freely; use of the marks is covered by our trademark policy.
 
 Want to help? Start with [CONTRIBUTING](https://github.com/OpenThrottle/.github/blob/main/CONTRIBUTING.md), find help in [SUPPORT](https://github.com/OpenThrottle/.github/blob/main/SUPPORT.md), and report vulnerabilities privately via [SECURITY](https://github.com/OpenThrottle/.github/blob/main/SECURITY.md).
 

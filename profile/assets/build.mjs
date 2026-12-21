@@ -76,7 +76,7 @@ const frame = (w, h, p, body, extraStyle = '') => {
 const STAGES = [
   ['01', 'Plan', ['Ideas become', 'plans & tasks']],
   ['02', 'Run', ['Any agent CLI,', 'task by task']],
-  ['03', 'Validate', ['Gates, CI and', 'evals every task']],
+  ['03', 'Validate', ['Your checks run', 'on every task']],
   ['04', 'Ship', ['Traceable commits', 'and merged PRs']],
   ['05', 'Remember', ['Merges feed', 'semantic search']],
 ];
